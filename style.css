@@ -1,0 +1,272 @@
+/* ===== Warna (diubah di sini, berlaku ke seluruh website) ===== */
+:root {
+  --latar: #FAF6F4;
+  --blush: #F3DCE3;
+  --lavender: #E6DEF3;
+  --rose: #B5728A;
+  --rose-tua: #8F566D;
+  --teks: #3F3040;
+  --abu: #776878;
+  --garis: #E5D3DA;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;     /* gulir halus saat klik menu */
+  scroll-padding-top: 80px;    /* judul tidak tertutup navbar */
+}
+
+body {
+  font-family: "Lato", sans-serif;
+  background: var(--latar);
+  color: var(--teks);
+}
+
+h1, h2, h3, .logo { font-family: "Cormorant Garamond", serif; }
+
+/* ===== Navbar ===== */
+.navbar {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 60px;
+  background: white;
+  border-bottom: 1px solid var(--garis);
+  z-index: 10;
+}
+.logo { font-size: 24px; font-weight: 700; color: var(--rose-tua); text-decoration: none; }
+.navbar nav a {
+  margin-left: 24px;
+  text-decoration: none;
+  color: var(--teks);
+  font-size: 15px;
+  padding-bottom: 4px;
+}
+.navbar nav a:hover { color: var(--rose); border-bottom: 2px solid var(--rose); }
+
+/* ===== 1. HOME ===== */
+.home {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 110px 30px 50px;
+  background: linear-gradient(160deg, var(--blush), var(--lavender));
+}
+.cv {
+  display: flex;
+  width: 100%;
+  max-width: 980px;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(120, 80, 110, 0.18);
+}
+
+/* Panel kiri */
+.panel { width: 320px; flex-shrink: 0; padding: 40px 30px; background: var(--blush); }
+.foto {
+  position: relative;
+  width: 200px;
+  height: 250px;
+  margin: 0 auto 30px;
+  border: 5px solid white;
+  border-radius: 12px;
+  background: var(--lavender);
+  overflow: hidden;
+}
+.foto img, .foto span { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.foto img { object-fit: cover; }
+.foto span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 600 90px "Cormorant Garamond", serif;
+  color: var(--rose);
+}
+.judul-data { font-size: 13px; color: var(--rose-tua); font-weight: 700; margin-top: 16px; }
+.data p:not(.judul-data) { padding-bottom: 12px; border-bottom: 1px solid white; }
+
+/* Isi kanan */
+.isi { padding: 50px; flex: 1; }
+.sapaan { color: var(--abu); }
+.isi h1 { font-size: 54px; line-height: 1.1; margin: 8px 0; }
+.isi h2 { font-size: 24px; font-weight: 500; font-style: italic; color: var(--rose); min-height: 34px; }
+.isi h3 { font-size: 24px; margin-bottom: 10px; }
+.deskripsi { line-height: 1.9; color: var(--abu); }
+
+.garis { width: 70px; height: 3px; background: var(--rose); margin: 20px 0 30px; }
+.isi .garis { margin: 24px 0; }
+
+.tombol { margin-top: 30px; }
+.tombol .btn { margin-bottom: 10px; }
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  margin-right: 10px;
+  border: 2px solid var(--rose);
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+.isi-btn { background: var(--rose); color: white; }
+.isi-btn:hover { background: var(--rose-tua); border-color: var(--rose-tua); }
+.garis-btn { color: var(--rose-tua); }
+.garis-btn:hover { background: var(--blush); }
+
+/* ===== Pengaturan bagian-bagian lain ===== */
+.bagian { padding: 80px 30px; }
+.putih { background: white; }
+.blush { background: var(--blush); }
+.wadah { max-width: 980px; margin: 0 auto; }
+.judul-bagian { font-size: 40px; }
+
+.dua-kolom { display: flex; gap: 50px; }
+.dua-kolom > * { flex: 1; }
+
+/* ===== About & Contact (daftar info) ===== */
+.teks { line-height: 1.9; color: var(--abu); }
+.daftar {
+  list-style: none;
+  background: var(--latar);
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  padding: 10px 24px;
+}
+.daftar li { padding: 12px 0; border-bottom: 1px solid var(--garis); }
+.daftar li:last-child { border-bottom: none; }
+.daftar b { display: inline-block; width: 90px; color: var(--rose-tua); }
+
+/* ===== Kartu (Education, Experience) ===== */
+.kartu {
+  background: white;
+  padding: 22px 26px;
+  border-left: 5px solid var(--rose);
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+.kartu h3 { font-size: 24px; margin: 4px 0; }
+.kartu p:last-child { color: var(--abu); line-height: 1.7; }
+.tahun { color: var(--rose); font-weight: 700; font-size: 14px; }
+
+/* Foto kerja praktik */
+.foto-kp {
+  width: 100%;
+  max-width: 420px;
+  display: block;
+  margin-bottom: 14px;
+  border-radius: 10px;
+}
+
+/* ===== Skills ===== */
+.dua-kolom h3 { font-size: 26px; margin-bottom: 20px; }
+.skill { margin-bottom: 18px; }
+.skill p { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.skill span { color: var(--abu); }
+.bar { height: 12px; background: var(--lavender); border-radius: 10px; }
+.bar-isi { height: 100%; background: var(--rose); border-radius: 10px; }
+.chip {
+  display: inline-block;
+  margin: 0 8px 10px 0;
+  padding: 8px 18px;
+  background: var(--blush);
+  color: var(--rose-tua);
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* ===== Tab dan filter ===== */
+.tombol-area { margin-bottom: 26px; }
+.tab, .filter {
+  padding: 9px 22px;
+  margin-right: 8px;
+  background: white;
+  border: 2px solid var(--rose);
+  border-radius: 20px;
+  color: var(--rose-tua);
+  font: 700 15px "Lato", sans-serif;
+  cursor: pointer;
+}
+.tab.aktif, .filter.aktif { background: var(--rose); color: white; }
+.isi-tab { display: none; }
+.isi-tab.aktif { display: block; }
+
+/* ===== Foto sertifikat ===== */
+.grid-sertifikat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.grid-sertifikat .kartu { margin-bottom: 0; }
+.grid-sertifikat h3 { font-size: 20px; }
+.gambar-sertifikat {
+  width: 100%;
+  display: block;
+  margin-bottom: 14px;
+  border: 1px solid var(--garis);
+  border-radius: 8px;
+}
+
+/* ===== Portfolio ===== */
+.daftar-proyek { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.proyek {
+  background: var(--latar);
+  border: 1px solid var(--garis);
+  border-top: 5px solid var(--rose);
+  border-radius: 12px;
+  padding: 24px;
+}
+.proyek h3 { font-size: 24px; margin-bottom: 6px; }
+.proyek p { color: var(--rose-tua); font-size: 14px; font-weight: 700; }
+.proyek .ket { color: var(--abu); font-weight: 400; font-size: 15px; line-height: 1.7; margin-top: 12px; }
+.proyek.sembunyi { display: none; }
+
+/* ===== Formulir ===== */
+.form label { display: block; font-weight: 700; margin: 12px 0 6px; }
+.form input, .form textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--garis);
+  border-radius: 8px;
+  font: 16px "Lato", sans-serif;
+}
+.form button { margin-top: 18px; }
+#pesan-form { margin-top: 12px; font-weight: 700; }
+#pesan-form.sukses { color: #3D8B6A; }
+#pesan-form.gagal { color: #C0505E; }
+
+/* ===== Footer & tombol atas ===== */
+.footer { background: var(--rose-tua); color: white; text-align: center; padding: 26px 20px; font-size: 14px; }
+#tombol-atas {
+  display: none;
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: var(--rose);
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+}
+#tombol-atas.tampil { display: block; }
+
+/* ===== Tampilan HP ===== */
+@media (max-width: 800px) {
+  .navbar { padding: 14px 20px; }
+  .navbar nav { display: none; }
+  .home { padding: 90px 16px 30px; }
+  .cv { flex-direction: column; }
+  .panel { width: 100%; }
+  .isi { padding: 30px 24px; }
+  .isi h1 { font-size: 40px; }
+  .bagian { padding: 60px 20px; }
+  .dua-kolom { flex-direction: column; gap: 30px; }
+  .daftar-proyek { grid-template-columns: 1fr; }
+  .grid-sertifikat { grid-template-columns: 1fr; }
+}
